@@ -4,7 +4,7 @@ import path from 'node:path';
 import {gzipSync,brotliCompressSync} from 'node:zlib';
 import {setTimeout as delay} from 'node:timers/promises';
 import {readBuild} from '../release/bundle.js';
-import {makeProgram} from './program.js';
+import {makeProgram,filterSessions,days} from './program.js';
 import {ScheduleError} from './board.js';
 import {openBoard} from './archive.js';
 import {calendar} from './calendar.js';
@@ -87,11 +87,19 @@ export async function startVenue(directory,options={}) {
       const name = entry.path = uri.pathname;
       if (request.method === 'GET') {
         if (name === '/' || name === '/desk') {
-          send(response,200,renderPage(manifest.entry,manifest.id,name === '/desk'),{
+          send(response,200,renderPage(manifest.entry,manifest.id,name === '/desk',days),{
             'Content-Type':'text/html; charset=utf-8','X-Festival-Release':manifest.id});
         } else if (name === '/api/program') {
           if (dataDelay) await delay(dataDelay);
-          json(response,200,board.snapshot());
+          const view = uri.searchParams.get('day');
+          const snapshot = board.snapshot();
+          if (view === null) {
+            json(response,200,snapshot);
+          } else {
+            if (!days.includes(view)) throw new ScheduleError(404,'日期不在活动范围内');
+            json(response,200,{day:view,days:snapshot.days,version:snapshot.version,
+              rows:filterSessions(snapshot.rows,{day:view})});
+          }
         } else if (name === '/api/live') {
           connect(request,response,board,uri.searchParams.get('after'),live);
         } else if (name === '/favicon.ico') {

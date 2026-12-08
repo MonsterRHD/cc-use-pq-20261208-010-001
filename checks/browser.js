@@ -51,15 +51,24 @@ async function open(browser,server,spec,desk,errors) {
 }
 
 async function browse(page,program) {
-  const first = await page.locator('[data-session]').evaluateAll(rows => rows.map(row => row.dataset.session));
-  equals(first,program.rows.map(row => row.id),'首页活动');
+  const ids = day => filterSessions(program.rows,{day}).map(row => row.id);
+  const shown = () => page.locator('[data-session]').evaluateAll(rows => rows.map(row => row.dataset.session));
+  const first = await shown();
+  equals(first,ids(program.days[0]),'首页活动');
   await page.locator('#category').selectOption('exhibit');
   await page.locator('#filter').click();
-  const subset = await page.locator('[data-session]').evaluateAll(rows => rows.map(row => row.dataset.session));
-  equals(subset,filterSessions(program.rows,{kind:'exhibit'}).map(row => row.id),'筛选结果');
+  const subset = await shown();
+  equals(subset,filterSessions(program.rows,{kind:'exhibit',day:program.days[0]}).map(row => row.id),'筛选结果');
   await page.locator('#category').selectOption('');
   await page.locator('#filter').click();
-  return {total:first.length,subset};
+  await page.locator('[data-day-tab="' + program.days[1] + '"]').click();
+  await page.waitForFunction(day => document.body.dataset.view === day,program.days[1]);
+  const second = await shown();
+  equals(second,ids(program.days[1]),'次日活动');
+  await page.locator('[data-day-tab="' + program.days[0] + '"]').click();
+  await page.waitForFunction(day => document.body.dataset.view === day,program.days[0]);
+  equals(await shown(),ids(program.days[0]),'返回首日');
+  return {total:first.length,subset,second:second.length};
 }
 
 async function planner(page) {

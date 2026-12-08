@@ -1,4 +1,4 @@
-import {clock,findStage,filterSessions,kinds} from '../schedule/program.js';
+import {dateText,slotText,findStage,filterSessions,kinds} from '../schedule/program.js';
 import {node,button,selector,labelled,json} from './dom.js';
 import {createState} from './state.js';
 
@@ -6,6 +6,7 @@ const status = document.getElementById('live-status');
 const cards = document.getElementById('sessions');
 const updates = document.getElementById('program-updates');
 const controls = document.getElementById('view-buttons');
+const dayTabs = document.getElementById('days');
 const tool = document.getElementById('tool');
 const category = selector('category',[['','全部'],...Object.entries(kinds)],'');
 const search = node('input','',{id:'search',type:'search',placeholder:'名称或场馆'});
@@ -31,17 +32,28 @@ function storePreference() {
 }
 
 function summary(row) {
-  return clock(row.start) + '–' + clock(row.end) + ' · ' + findStage(row.stage).name;
+  return dateText(row.date) + ' ' + slotText(row) + ' · ' + findStage(row.stage).name;
 }
 
 function render() {
   const current = state.get();
+  const tabs = node('div','',{class:'day-tabs',role:'tablist'});
+  for (const day of current.days) {
+    const tab = button(dateText(day));
+    tab.dataset.dayTab = day;
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-selected',String(day === current.view));
+    tab.addEventListener('click',() => showDay(day));
+    tabs.append(tab);
+  }
+  dayTabs.replaceChildren(tabs);
   const list = node('div','',{class:'session-grid'});
-  const rows = filterSessions(current.rows,lastFilter);
+  const rows = filterSessions(current.rows,{...lastFilter,day:current.view});
   for (const row of rows) {
-    const entry = node('article','',{'data-session':row.id,'data-state':row.state,'data-stage':row.stage});
+    const entry = node('article','',{'data-session':row.id,'data-state':row.state,'data-stage':row.stage,'data-date':row.date});
     entry.append(node('p',kinds[row.kind],{class:'kind'}),
-      node('h2',row.title),node('p',summary(row),{class:'slot-time'}));
+      node('h2',row.title),
+      node('p',slotText(row,current.view) + ' · ' + findStage(row.stage).name,{class:'slot-time'}));
     if (row.state === 'cancelled') entry.append(node('p','已取消 · ' + row.reason,{class:'cancelled'}));
     const selected = current.ids.includes(row.id);
     const pick = button(selected ? '移出计划' : '加入计划');
@@ -55,6 +67,7 @@ function render() {
   cards.replaceChildren(list);
   cards.dataset.total = rows.length;
   document.body.dataset.version = current.version;
+  document.body.dataset.view = current.view;
   document.getElementById('plan-open').textContent = '我的计划（' + current.ids.length + '）';
   if (current.recent.length) {
     const recent = current.recent[0];
@@ -62,6 +75,27 @@ function render() {
       (recent.session.state === 'cancelled' ? '已取消' : summary(recent.session))),
       node('p',recent.session.reason));
     updates.dataset.version = recent.version;
+  }
+}
+
+async function showDay(day) {
+  if (state.get().view === day) return;
+  try {
+    if (!state.get().loaded.includes(day)) {
+      const payload = await json('/api/program?day=' + day);
+      if (!state.mergeDay(day,payload)) state.replace(await json('/api/program'));
+    }
+    state.viewDay(day);
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+async function ensureAllDays() {
+  for (const day of state.get().days) {
+    if (state.get().loaded.includes(day)) continue;
+    const payload = await json('/api/program?day=' + day);
+    if (!state.mergeDay(day,payload)) state.replace(await json('/api/program'));
   }
 }
 
@@ -83,6 +117,7 @@ async function openTool(name) {
   tool.replaceChildren(node('p','正在加载功能',{role:'status'}));
   performance.mark(name + '-begin');
   try {
+    await ensureAllDays();
     const feature = name === 'plan' ? await import('./planner.js') : await import('./dispatch.js');
     if (token !== generation) return;
     const close = button('关闭','tool-close');
@@ -127,7 +162,8 @@ function connect() {
 
 async function boot() {
   try {
-    state = createState(await json('/api/program'),localPreference());
+    const firstDay = document.body.dataset.days.split(',')[0];
+    state = createState(await json('/api/program?day=' + firstDay),localPreference());
     const plan = button('我的计划','plan-open');
     plan.addEventListener('click',() => openTool('plan'));
     controls.append(plan);

@@ -30,7 +30,8 @@ test('Chromium splits only needed features and actual change reaches audience pl
   const [browse,plan,update]=right.samples;
   assert.equal(right.manifest.mode,'split');
   assert.ok(report.comparison.homeGzipDelta<0);
-  assert.equal(browse.observed.browse.total,33);
+  assert.equal(browse.observed.browse.total,34);
+  assert.equal(browse.observed.browse.second,5);
   assert.deepEqual(browse.observed.browse.subset,['curator','patterns','closing']);
   assert.deepEqual(plan.observed.plan,['opening','curator']);
   assert.equal(browse.deskFacts,null);
@@ -121,6 +122,89 @@ test('actual visitor downloads a current calendar and live change prevents stale
   }
 });
 
+test('overnight plan spans two days, survives desk moves and keeps one calendar record',async()=>{
+  const directory=path.join(folder,'overnight');
+  await build(directory);
+  const service=await startVenue(directory);
+  const browser=await startChromium();
+  try {
+    const page=await browser.newPage({acceptDownloads:true});
+    const programCalls=[];
+    page.on('response',response=>{
+      if(new URL(response.url()).pathname==='/api/program') programCalls.push(response);
+    });
+    await page.goto(service.url);
+    await page.waitForFunction(()=>document.body.dataset.live==='online');
+    assert.equal(programCalls.length,1);
+    assert.equal(new URL(programCalls[0].url()).searchParams.get('day'),'2026-11-22');
+    const firstPayload=await programCalls[0].json();
+    assert.deepEqual(firstPayload.days,['2026-11-22','2026-11-23']);
+    assert.ok(firstPayload.rows.some(row=>row.id==='night-weaving'));
+    assert.ok(!firstPayload.rows.some(row=>row.id==='morning-tour'));
+    await page.locator('[data-pick="dialogue"]').click();
+    await page.locator('[data-pick="night-weaving"]').click();
+    await page.locator('[data-day-tab="2026-11-23"]').click();
+    await page.waitForFunction(()=>document.body.dataset.view==='2026-11-23');
+    assert.equal(programCalls.length,2);
+    assert.equal(new URL(programCalls[1].url()).searchParams.get('day'),'2026-11-23');
+    assert.equal(await page.locator('[data-pick="night-weaving"]').getAttribute('aria-pressed'),'true');
+    assert.match(await page.locator('[data-session="night-weaving"] .slot-time').textContent(),/前日23:00–00:30/);
+    await page.locator('[data-pick="morning-tour"]').click();
+    await page.locator('[data-day-tab="2026-11-22"]').click();
+    await page.waitForFunction(()=>document.body.dataset.view==='2026-11-22');
+    assert.equal(programCalls.length,2,'切换回已看过的日期不再下载');
+    await page.locator('#plan-open').click();
+    await page.locator('#itinerary[data-possible="true"]').waitFor();
+    assert.equal(programCalls.length,2,'计划直接核对已加载的两个活动日');
+    const stops=await page.locator('[data-stop]').evaluateAll(rows=>rows.map(row=>row.dataset.stop));
+    assert.deepEqual(stops,['dialogue','night-weaving','morning-tour']);
+    const firstDownload=page.waitForEvent('download');
+    await page.locator('#calendar-export').click();
+    const firstIcs=await readFile(await (await firstDownload).path(),'utf8');
+    assert.match(firstIcs,/BEGIN:VTIMEZONE/);
+    assert.match(firstIcs,/TZID:Asia\/Shanghai/);
+    assert.match(firstIcs,/DTSTART;TZID=Asia\/Shanghai:20261122T230000/);
+    assert.match(firstIcs,/DTEND;TZID=Asia\/Shanghai:20261123T003000/);
+    assert.match(firstIcs,/DTSTART;TZID=Asia\/Shanghai:20261123T090000/);
+    const uid=firstIcs.match(/UID:(2026-11-22\.morning-tour@festival\.local)/)[1];
+    const desk=await browser.newPage();
+    await desk.goto(service.url+'/desk');
+    await desk.waitForFunction(()=>document.body.dataset.ready==='true');
+    await desk.locator('#dispatch-open').click();
+    await desk.locator('#dispatch-session').selectOption('morning-tour');
+    await desk.locator('#dispatch-start-day').selectOption('2026-11-22');
+    await desk.locator('#dispatch-end-day').selectOption('2026-11-22');
+    await desk.locator('#dispatch-start').fill('20:00');
+    await desk.locator('#dispatch-end').fill('20:35');
+    await desk.locator('#dispatch-reason').fill('提前到首日夜间');
+    await desk.locator('#dispatch-submit').click();
+    await desk.locator('#dispatch-result[data-published="2"]').waitFor();
+    await page.waitForFunction(()=>document.body.dataset.version==='2');
+    assert.deepEqual(await page.locator('[data-stop]').evaluateAll(rows=>rows.map(row=>row.dataset.stop)),
+      ['dialogue','morning-tour','night-weaving']);
+    assert.equal(await page.locator('#itinerary').getAttribute('data-selected'),'3');
+    assert.equal(await page.locator('#itinerary').getAttribute('data-possible'),'true');
+    const secondDownload=page.waitForEvent('download');
+    await page.locator('#calendar-export').click();
+    const secondIcs=await readFile(await (await secondDownload).path(),'utf8');
+    assert.ok(secondIcs.includes('UID:'+uid),'跨日改期后仍是同一条日历记录');
+    assert.match(secondIcs,/DTSTART;TZID=Asia\/Shanghai:20261122T200000/);
+    assert.match(secondIcs,/SEQUENCE:2/);
+    await desk.locator('#dispatch-session').selectOption('dialogue');
+    await desk.locator('#dispatch-state').selectOption('cancelled');
+    await desk.locator('#dispatch-reason').fill('设备检修');
+    await desk.locator('#dispatch-submit').click();
+    await desk.locator('#dispatch-result[data-published="3"]').waitFor();
+    await page.locator('#itinerary[data-possible="false"] [data-issue="cancelled"]').waitFor();
+    assert.equal(await page.locator('#itinerary').getAttribute('data-selected'),'3');
+    assert.equal(await page.locator('#calendar-export').isDisabled(),true);
+    await desk.close();
+  } finally {
+    await browser.close();
+    await service.stop();
+  }
+});
+
 test('slow data delivery is measured in real home phase with same visible programme',async()=>{
   const directory=path.join(folder,'slower');
   await build(directory);
@@ -128,7 +212,7 @@ test('slow data delivery is measured in real home phase with same visible progra
   try {
     const spec=normalize({name:'slow-delivery',kind:'browse',dataDelay:200,extra:50,width:430,height:750});
     const sample=await perform(browser,directory,spec,1);
-    assert.equal(sample.observed.browse.total,59);
+    assert.equal(sample.observed.browse.total,60);
     assert.equal(sample.live.connections,1);
     assert.ok(sample.guestFacts.descriptions[0].elapsed>=190);
     const data=sample.guestFacts.resources.find(item=>item.name==='api/program');

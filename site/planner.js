@@ -1,4 +1,4 @@
-import {clock,findStage} from '../schedule/program.js';
+import {dateText,slotText,findStage} from '../schedule/program.js';
 import {node,button,labelled} from './dom.js';
 import {attachExport} from './export.js';
 
@@ -19,7 +19,7 @@ export function mount(element,state) {
     result.dataset.selected = view.selected.length;
     const ordered = node('ol');
     for (const row of view.ordered) {
-      ordered.append(node('li',clock(row.start) + '–' + clock(row.end) + ' ' +
+      ordered.append(node('li',dateText(row.date) + ' ' + slotText(row) + ' ' +
         row.title + ' · ' + findStage(row.stage).name,{'data-stop':row.id}));
     }
     const changed = node('ul');

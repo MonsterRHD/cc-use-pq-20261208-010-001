@@ -1,4 +1,4 @@
-import {findStage,orderSessions} from './program.js';
+import {findStage,orderSessions,absStart,absEnd} from './program.js';
 
 const distances = Object.freeze({
   'court:gallery': 12, 'court:hall': 8, 'court:loft': 13,
@@ -31,7 +31,7 @@ export function arrange(rows,selected,stepFree=false) {
     const before = ordered[i - 1];
     const after = ordered[i];
     const travel = walkingMinutes(before.stage,after.stage,stepFree);
-    const gap = after.start - before.end;
+    const gap = absStart(after) - absEnd(before);
     if (gap < travel) {
       failures.push({id:after.id,previous:before.id,code:gap < 0 ? 'overlap' : 'travel',
         gap,required:travel});

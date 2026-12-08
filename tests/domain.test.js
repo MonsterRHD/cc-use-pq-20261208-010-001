@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {day,clock,parseClock,makeProgram,filterSessions,verifyProgram} from '../schedule/program.js';
+import {days,clock,parseClock,dateText,slotText,visibleOn,absStart,makeProgram,filterSessions,verifyProgram} from '../schedule/program.js';
 import {walkingMinutes,arrange,restorePlan} from '../schedule/itinerary.js';
 import {createBoard} from '../schedule/board.js';
 import {openBoard} from '../schedule/archive.js';
@@ -15,22 +15,43 @@ const moved = {version:1,id:'curator',start:555,end:582,reason:'为现场交流�
 const closed = {version:2,id:'opening',state:'cancelled',reason:'场设备中断'};
 
 test('programme generates bounded unique events and stable chronological order',()=>{
-  assert.equal(day,'2026-11-22');
-  assert.equal(base.length,9);
-  assert.equal(makeProgram(100).length,109);
+  assert.deepEqual(days,['2026-11-22','2026-11-23']);
+  assert.equal(base.length,14);
+  assert.equal(makeProgram(100).length,114);
   const rows = makeProgram(45);
-  assert.equal(new Set(rows.map(row=>row.id)).size,54);
-  assert.ok(rows.every((row,i)=>!i||row.start>=rows[i-1].start));
+  assert.equal(new Set(rows.map(row=>row.id)).size,59);
+  assert.ok(rows.every((row,i)=>!i||absStart(row)>=absStart(rows[i-1])));
   assert.equal(rows[0].id,'practice-1');
-  assert.deepEqual(filterSessions(base,{kind:'exhibit'}).map(row=>row.id),['curator','patterns','closing']);
-  assert.deepEqual(filterSessions(base,{query:' 交流展厅 '}).map(row=>row.id),['curator','patterns','closing']);
+  assert.deepEqual(filterSessions(base,{kind:'exhibit'}).map(row=>row.id),
+    ['curator','patterns','closing','morning-tour','second-closing']);
+  assert.deepEqual(filterSessions(base,{query:' 交流展厅 '}).map(row=>row.id),
+    ['curator','patterns','closing','morning-tour','second-closing']);
   assert.deepEqual(filterSessions(base,{query:'ＴＨＥＯＲＹ'}).map(row=>row.id),['theory']);
   assert.throws(()=>filterSessions(base,{kind:'invalid'}),/分类/);
   assert.throws(()=>filterSessions(base,{visible:'invalid'}),/状态/);
+  assert.throws(()=>filterSessions(base,{day:'2026-11-24'}),/日期/);
   assert.throws(()=>makeProgram(101),/数量/);
   assert.throws(()=>makeProgram(1.1),/数量/);
   assert.throws(()=>verifyProgram([]),/数量/);
   assert.throws(()=>verifyProgram([...base,base[0]]),/身份/);
+});
+
+test('overnight sessions are visible on both days and sorted by real time',()=>{
+  const night=base.find(row=>row.id==='night-weaving');
+  assert.equal(night.end,1470);
+  assert.ok(visibleOn(night,days[0]));
+  assert.ok(visibleOn(night,days[1]));
+  assert.ok(!visibleOn(night,'2026-11-24'));
+  assert.deepEqual(filterSessions(base,{day:days[0]}).map(row=>row.id),
+    ['opening','curator','theory','tools','hands','patterns','workshop','closing','dialogue','night-weaving']);
+  assert.deepEqual(filterSessions(base,{day:days[1]}).map(row=>row.id),
+    ['night-weaving','morning-tour','lace-demo','exchange-talk','second-closing']);
+  assert.deepEqual(filterSessions(base,{day:days[1],kind:'exhibit'}).map(row=>row.id),
+    ['morning-tour','second-closing']);
+  assert.equal(slotText(night),'23:00–次日00:30');
+  assert.equal(slotText(night,days[1]),'前日23:00–00:30');
+  assert.equal(slotText(base.find(row=>row.id==='opening')),'08:30–09:10');
+  assert.equal(dateText(days[1]),'11月23日');
 });
 
 test('clock uses minute boundaries without changing day',()=>{
@@ -52,8 +73,19 @@ test('programme rejects same room conflict, excess capacity and invalid time',()
   assert.throws(()=>verifyProgram([{...first,size:500}]),/容量/);
   assert.throws(()=>verifyProgram([{...first,stage:'missing'}]),/身份/);
   assert.throws(()=>verifyProgram([{...first,start:-1}]),/日期/);
-  assert.throws(()=>verifyProgram([{...first,end:1440}]),/日期/);
+  assert.throws(()=>verifyProgram([{...first,date:'2026-11-24'}]),/日期/);
   assert.equal(base.find(row=>row.id==='theory').start,570);
+});
+
+test('venue conflicts and closing times use absolute time across midnight',()=>{
+  const night=base.find(row=>row.id==='night-weaving');
+  const lace=base.find(row=>row.id==='lace-demo');
+  assert.throws(()=>verifyProgram([night,{...lace,start:0,end:60}]),/冲突/);
+  assert.doesNotThrow(()=>verifyProgram([night,{...lace,start:30,end:90}]));
+  assert.throws(()=>verifyProgram([{...night,end:2160}]),/日期/);
+  assert.throws(()=>verifyProgram([{...night,start:1440}]),/日期/);
+  assert.throws(()=>verifyProgram([{...lace,end:1440}]),/日期/);
+  assert.doesNotThrow(()=>verifyProgram([{...night,end:1439+720}]));
 });
 
 test('itinerary distinguishes unknown, inaccessible, overlap, and insufficient transfer time',()=>{
@@ -80,6 +112,31 @@ test('itinerary distinguishes unknown, inaccessible, overlap, and insufficient t
   assert.throws(()=>arrange(base,Array(25).fill('opening')),/选择/);
 });
 
+test('walking gaps across midnight use real elapsed time',()=>{
+  const overnight=arrange(base,['morning-tour','night-weaving','dialogue']);
+  assert.equal(overnight.possible,true);
+  assert.deepEqual(overnight.ordered.map(row=>row.id),['dialogue','night-weaving','morning-tour']);
+  const board=createBoard(base);
+  board.apply({version:1,id:'morning-tour',start:30,end:60,reason:'挪到午夜后'});
+  const tight=arrange(board.snapshot().rows,['morning-tour','night-weaving']);
+  assert.equal(tight.possible,false);
+  assert.deepEqual(tight.failures,[{id:'morning-tour',previous:'night-weaving',code:'travel',gap:0,required:12}]);
+});
+
+test('moving a session to the next day keeps real chronological order',()=>{
+  const board=createBoard(base);
+  const event=board.apply({version:1,id:'curator',date:days[1],start:800,end:840,reason:'改到次日'});
+  assert.equal(event.session.date,days[1]);
+  assert.equal(event.previous.date,days[0]);
+  const ordered=board.snapshot().rows.map(row=>row.id);
+  assert.ok(ordered.indexOf('curator')>ordered.indexOf('night-weaving'));
+  assert.ok(ordered.indexOf('curator')>ordered.indexOf('morning-tour'));
+  assert.ok(ordered.indexOf('curator')<ordered.indexOf('second-closing'));
+  const plan=arrange(board.snapshot().rows,['night-weaving','curator']);
+  assert.equal(plan.possible,true);
+  assert.deepEqual(plan.ordered.map(row=>row.id),['night-weaving','curator']);
+});
+
 test('board protects committed state and replay only returns retained contiguous events',()=>{
   const board = createBoard(base,1);
   const seen = [];
@@ -90,6 +147,7 @@ test('board protects committed state and replay only returns retained contiguous
   assert.equal(next.session.start,555);
   assert.equal(next.previous.start,570);
   assert.equal(board.snapshot().rows.find(row=>row.id==='curator').start,555);
+  assert.deepEqual(board.snapshot().days,[...days]);
   assert.deepEqual(board.updateFrom(1).events,[next]);
   assert.equal(board.updateFrom(2).events.length,0);
   next.session.start=2;
@@ -115,6 +173,8 @@ test('invalid or stale changes leave version and subscriber state intact',()=>{
   assert.throws(()=>board.apply({version:1,id:'curator',reason:'same'}),{status:400});
   assert.throws(()=>board.apply({...moved,stage:'loft'}),{status:422});
   assert.throws(()=>board.apply({...moved,stage:'hall',start:529,end:550}),{status:422});
+  assert.throws(()=>board.apply({...moved,date:'2026-11-24'}),{status:422});
+  assert.throws(()=>board.apply({version:1,id:'lace-demo',date:days[0],start:1380,end:1450,reason:'挤进跨午夜'}),{status:422});
   assert.deepEqual(board.snapshot().rows,base);
   assert.equal(board.snapshot().version,1);
   assert.deepEqual(seen,[]);
@@ -122,7 +182,7 @@ test('invalid or stale changes leave version and subscriber state intact',()=>{
 
 test('browser state preserves current choice and detects late/duplicate updates',()=>{
   const board = createBoard(base);
-  const state = createState(board.snapshot(),'{"ids":["opening","curator"],"stepFree":true}');
+  const state = createState({...board.snapshot(),day:days[0]},'{"ids":["opening","curator"],"stepFree":true}');
   const notices=[];
   state.subscribe(action=>notices.push(action));
   assert.equal(state.itinerary().possible,true);
@@ -139,10 +199,53 @@ test('browser state preserves current choice and detects late/duplicate updates'
   assert.equal(state.choose('curator'),true);
   assert.equal(state.itinerary().possible,true);
   assert.deepEqual(restorePlan(state.save()),{ids:['opening'],stepFree:true});
-  assert.equal(state.replace({day:'unknown',version:3,rows:[]}),false);
-  assert.equal(state.replace({day,version:1,rows:[]}),false);
+  assert.equal(state.replace({days:['unknown'],version:3,rows:[]}),false);
+  assert.equal(state.replace({days:[...days],version:1,rows:[]}),false);
   assert.deepEqual(restorePlan('corrupt'),{ids:[],stepFree:false});
   assert.deepEqual(restorePlan('{"ids":[3]}'),{ids:[],stepFree:false});
+});
+
+test('browser state caches each day once and follows sessions across days',()=>{
+  const board=createBoard(base);
+  const snapshot=board.snapshot();
+  const state=createState({...snapshot,day:days[0]},'{"ids":["night-weaving","morning-tour"],"stepFree":false}');
+  assert.deepEqual(state.get().loaded,[days[0]]);
+  assert.equal(state.get().view,days[0]);
+  assert.equal(state.viewDay(days[1]),false);
+  const dayTwo=filterSessions(snapshot.rows,{day:days[1]});
+  assert.equal(state.mergeDay(days[1],{day:days[1],days:[...days],version:1,rows:dayTwo}),true);
+  assert.equal(state.mergeDay(days[1],{day:days[1],days:[...days],version:1,rows:dayTwo}),false);
+  assert.equal(state.mergeDay(days[0],{day:days[0],days:[...days],version:1,rows:[]}),false);
+  assert.equal(state.viewDay(days[1]),true);
+  assert.equal(state.itinerary().possible,true);
+  const over=board.apply({version:1,id:'morning-tour',date:days[0],start:1200,end:1235,reason:'提前到首日'});
+  assert.equal(state.receive(over),'accepted');
+  assert.deepEqual(state.get().ids,['night-weaving','morning-tour']);
+  assert.equal(state.get().rows.find(row=>row.id==='morning-tour').date,days[0]);
+  assert.equal(state.itinerary().possible,true);
+  const back=board.apply({version:2,id:'morning-tour',date:days[1],start:540,end:575,reason:'恢复次日'});
+  assert.equal(state.receive(back),'accepted');
+  assert.equal(state.get().rows.find(row=>row.id==='morning-tour').date,days[1]);
+  assert.equal(state.itinerary().possible,true);
+});
+
+test('browser state tracks moves touching unloaded days without fetching',()=>{
+  const board=createBoard(base);
+  const state=createState({...board.snapshot(),day:days[0]},null);
+  const arriving=board.apply({version:1,id:'morning-tour',date:days[0],start:1200,end:1235,reason:'提前到首日'});
+  assert.equal(state.receive(arriving),'accepted');
+  assert.ok(state.get().rows.some(row=>row.id==='morning-tour'));
+  const leaving=board.apply({version:2,id:'morning-tour',date:days[1],start:540,end:575,reason:'恢复次日'});
+  assert.equal(state.receive(leaving),'accepted');
+  assert.ok(!state.get().rows.some(row=>row.id==='morning-tour'));
+  const elsewhere=board.apply({version:3,id:'lace-demo',start:610,end:650,reason:'次日内部调整'});
+  assert.equal(state.receive(elsewhere),'accepted');
+  assert.equal(state.get().version,4);
+  assert.ok(!state.get().rows.some(row=>row.id==='lace-demo'));
+  const merged=filterSessions(board.snapshot().rows,{day:days[1]});
+  assert.equal(state.mergeDay(days[1],{day:days[1],days:[...days],version:4,rows:merged}),true);
+  assert.equal(state.get().rows.find(row=>row.id==='lace-demo').start,610);
+  assert.equal(state.mergeDay(days[0],{day:days[0],days:[...days],version:9,rows:[]}),false);
 });
 
 test('persistent board serializes competing writes and restores explicit history',async()=>{
@@ -171,13 +274,15 @@ test('persistent board serializes competing writes and restores explicit history
   } finally { await rm(folder,{recursive:true,force:true}); }
 });
 
-test('calendar serializes local time as instants in stable order and fails on invalid plan',()=>{
+test('calendar serializes local time with timezone in stable order and fails on invalid plan',()=>{
   const board=createBoard(base);
   const args={ids:['curator','opening'],stepFree:false,version:1};
   const text=calendar(board.snapshot(),args);
   assert.match(text,/BEGIN:VCALENDAR/);
-  assert.match(text,/DTSTART:20261122T003000Z/);
-  assert.match(text,/DTEND:20261122T011000Z/);
+  assert.match(text,/BEGIN:VTIMEZONE/);
+  assert.match(text,/TZID:Asia\/Shanghai/);
+  assert.match(text,/DTSTART;TZID=Asia\/Shanghai:20261122T083000/);
+  assert.match(text,/DTEND;TZID=Asia\/Shanghai:20261122T091000/);
   assert.match(text,/UID:2026-11-22.opening@festival.local/);
   assert.ok(text.indexOf('opening@')<text.indexOf('curator@'));
   assert.equal((text.match(/BEGIN:VEVENT/g)||[]).length,2);
@@ -190,4 +295,20 @@ test('calendar serializes local time as instants in stable order and fails on in
   const folded=fold('注：'+'刺绣'.repeat(40));
   assert.ok(folded.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
   assert.equal(folded.replaceAll('\r\n ',''),'注：'+'刺绣'.repeat(40));
+});
+
+test('calendar keeps one record per session across midnight and cross-day moves',()=>{
+  const board=createBoard(base);
+  const args={ids:['night-weaving','morning-tour'],stepFree:false,version:1};
+  const text=calendar(board.snapshot(),args);
+  assert.match(text,/UID:2026-11-22.night-weaving@festival.local/);
+  assert.match(text,/DTSTART;TZID=Asia\/Shanghai:20261122T230000/);
+  assert.match(text,/DTEND;TZID=Asia\/Shanghai:20261123T003000/);
+  assert.match(text,/DTSTART;TZID=Asia\/Shanghai:20261123T090000/);
+  board.apply({version:1,id:'morning-tour',date:days[0],start:1200,end:1235,reason:'提前到首日'});
+  const moved=calendar(board.snapshot(),{...args,version:2});
+  assert.match(moved,/UID:2026-11-22.morning-tour@festival.local/);
+  assert.match(moved,/DTSTART;TZID=Asia\/Shanghai:20261122T200000/);
+  assert.match(moved,/SEQUENCE:2/);
+  assert.equal((moved.match(/BEGIN:VEVENT/g)||[]).length,2);
 });

@@ -1,0 +1,1871 @@
+{
+  "schema": 1,
+  "at": "2026-12-08T20:49:36.424Z",
+  "results": [
+    {
+      "footprint": {
+        "id": "951acca5cb405f3e180b8066b5209bef6bdf4562c21f8ec55f3eec460e72a142",
+        "mode": "full",
+        "initialGzip": 7373,
+        "planGzip": 0,
+        "dispatchGzip": 0,
+        "allGzip": 7373
+      },
+      "limits": {
+        "initialGzip": 14000,
+        "allGzip": 32000,
+        "homeMs": 5000,
+        "homeBytes": 120000,
+        "planMs": 2500,
+        "dispatchMs": 2500,
+        "propagationMs": 7000,
+        "blockingMs": 500
+      },
+      "assetChecks": [
+        {
+          "name": "initialGzip",
+          "value": 7373,
+          "limit": 14000,
+          "pass": true
+        },
+        {
+          "name": "allGzip",
+          "value": 7373,
+          "limit": 32000,
+          "pass": true
+        }
+      ],
+      "cases": [
+        {
+          "spec": {
+            "name": "show-only",
+            "kind": "browse",
+            "width": 390,
+            "height": 844,
+            "latency": 80,
+            "kbps": 1800,
+            "cpu": 3,
+            "extra": 24,
+            "dataDelay": 0,
+            "samples": 1
+          },
+          "browser": "141.0.7390.37",
+          "metrics": {
+            "homeMs": {
+              "count": 1,
+              "p50": 330.80000000074506,
+              "p90": 330.80000000074506,
+              "max": 330.80000000074506
+            },
+            "homeBytes": {
+              "count": 1,
+              "p50": 14794,
+              "p90": 14794,
+              "max": 14794
+            },
+            "blockingMs": {
+              "count": 1,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "name": "homeMs",
+              "value": 330.80000000074506,
+              "limit": 5000,
+              "pass": true
+            },
+            {
+              "name": "homeBytes",
+              "value": 14794,
+              "limit": 120000,
+              "pass": true
+            },
+            {
+              "name": "blockingMs",
+              "value": 0,
+              "limit": 500,
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "spec": {
+            "name": "personal-plan",
+            "kind": "plan",
+            "width": 800,
+            "height": 720,
+            "latency": 15,
+            "kbps": 18000,
+            "cpu": 1,
+            "extra": 0,
+            "dataDelay": 0,
+            "samples": 1
+          },
+          "browser": "141.0.7390.37",
+          "metrics": {
+            "homeMs": {
+              "count": 1,
+              "p50": 66.80000000074506,
+              "p90": 66.80000000074506,
+              "max": 66.80000000074506
+            },
+            "homeBytes": {
+              "count": 1,
+              "p50": 10996,
+              "p90": 10996,
+              "max": 10996
+            },
+            "planMs": {
+              "count": 1,
+              "p50": 0.6000000014901161,
+              "p90": 0.6000000014901161,
+              "max": 0.6000000014901161
+            },
+            "planBytes": {
+              "count": 1,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "blockingMs": {
+              "count": 1,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "name": "homeMs",
+              "value": 66.80000000074506,
+              "limit": 5000,
+              "pass": true
+            },
+            {
+              "name": "homeBytes",
+              "value": 10996,
+              "limit": 120000,
+              "pass": true
+            },
+            {
+              "name": "planMs",
+              "value": 0.6000000014901161,
+              "limit": 2500,
+              "pass": true
+            },
+            {
+              "name": "blockingMs",
+              "value": 0,
+              "limit": 500,
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "spec": {
+            "name": "live-announcement",
+            "kind": "change",
+            "width": 540,
+            "height": 800,
+            "latency": 35,
+            "kbps": 6000,
+            "cpu": 2,
+            "extra": 0,
+            "dataDelay": 0,
+            "samples": 1
+          },
+          "browser": "141.0.7390.37",
+          "metrics": {
+            "homeMs": {
+              "count": 1,
+              "p50": 137.19999999925494,
+              "p90": 137.19999999925494,
+              "max": 137.19999999925494
+            },
+            "homeBytes": {
+              "count": 1,
+              "p50": 10996,
+              "p90": 10996,
+              "max": 10996
+            },
+            "planMs": {
+              "count": 1,
+              "p50": 0.6999999992549419,
+              "p90": 0.6999999992549419,
+              "max": 0.6999999992549419
+            },
+            "planBytes": {
+              "count": 1,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "blockingMs": {
+              "count": 1,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "dispatchMs": {
+              "count": 1,
+              "p50": 42.30000000074506,
+              "p90": 42.30000000074506,
+              "max": 42.30000000074506
+            },
+            "dispatchBytes": {
+              "count": 1,
+              "p50": 1231,
+              "p90": 1231,
+              "max": 1231
+            },
+            "propagationMs": {
+              "count": 1,
+              "p50": 236.98220899999978,
+              "p90": 236.98220899999978,
+              "max": 236.98220899999978
+            }
+          },
+          "checks": [
+            {
+              "name": "homeMs",
+              "value": 137.19999999925494,
+              "limit": 5000,
+              "pass": true
+            },
+            {
+              "name": "homeBytes",
+              "value": 10996,
+              "limit": 120000,
+              "pass": true
+            },
+            {
+              "name": "planMs",
+              "value": 0.6999999992549419,
+              "limit": 2500,
+              "pass": true
+            },
+            {
+              "name": "blockingMs",
+              "value": 0,
+              "limit": 500,
+              "pass": true
+            },
+            {
+              "name": "dispatchMs",
+              "value": 42.30000000074506,
+              "limit": 2500,
+              "pass": true
+            },
+            {
+              "name": "propagationMs",
+              "value": 236.98220899999978,
+              "limit": 7000,
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "footprint": {
+        "id": "dafe9c7eb91986677b8ef9814ed425b6c311d1bd6cc4b978c7f565e8bfb60580",
+        "mode": "split",
+        "initialGzip": 5530,
+        "planGzip": 1821,
+        "dispatchGzip": 1237,
+        "allGzip": 8588
+      },
+      "limits": {
+        "initialGzip": 14000,
+        "allGzip": 32000,
+        "homeMs": 5000,
+        "homeBytes": 120000,
+        "planMs": 2500,
+        "dispatchMs": 2500,
+        "propagationMs": 7000,
+        "blockingMs": 500
+      },
+      "assetChecks": [
+        {
+          "name": "initialGzip",
+          "value": 5530,
+          "limit": 14000,
+          "pass": true
+        },
+        {
+          "name": "allGzip",
+          "value": 8588,
+          "limit": 32000,
+          "pass": true
+        }
+      ],
+      "cases": [
+        {
+          "spec": {
+            "name": "show-only",
+            "kind": "browse",
+            "width": 390,
+            "height": 844,
+            "latency": 80,
+            "kbps": 1800,
+            "cpu": 3,
+            "extra": 24,
+            "dataDelay": 0,
+            "samples": 1
+          },
+          "browser": "141.0.7390.37",
+          "metrics": {
+            "homeMs": {
+              "count": 1,
+              "p50": 327.5,
+              "p90": 327.5,
+              "max": 327.5
+            },
+            "homeBytes": {
+              "count": 1,
+              "p50": 13258,
+              "p90": 13258,
+              "max": 13258
+            },
+            "blockingMs": {
+              "count": 1,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "name": "homeMs",
+              "value": 327.5,
+              "limit": 5000,
+              "pass": true
+            },
+            {
+              "name": "homeBytes",
+              "value": 13258,
+              "limit": 120000,
+              "pass": true
+            },
+            {
+              "name": "blockingMs",
+              "value": 0,
+              "limit": 500,
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "spec": {
+            "name": "personal-plan",
+            "kind": "plan",
+            "width": 800,
+            "height": 720,
+            "latency": 15,
+            "kbps": 18000,
+            "cpu": 1,
+            "extra": 0,
+            "dataDelay": 0,
+            "samples": 1
+          },
+          "browser": "141.0.7390.37",
+          "metrics": {
+            "homeMs": {
+              "count": 1,
+              "p50": 64.69999999925494,
+              "p90": 64.69999999925494,
+              "max": 64.69999999925494
+            },
+            "homeBytes": {
+              "count": 1,
+              "p50": 9460,
+              "p90": 9460,
+              "max": 9460
+            },
+            "planMs": {
+              "count": 1,
+              "p50": 24.900000002235174,
+              "p90": 24.900000002235174,
+              "max": 24.900000002235174
+            },
+            "planBytes": {
+              "count": 1,
+              "p50": 1744,
+              "p90": 1744,
+              "max": 1744
+            },
+            "blockingMs": {
+              "count": 1,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "name": "homeMs",
+              "value": 64.69999999925494,
+              "limit": 5000,
+              "pass": true
+            },
+            {
+              "name": "homeBytes",
+              "value": 9460,
+              "limit": 120000,
+              "pass": true
+            },
+            {
+              "name": "planMs",
+              "value": 24.900000002235174,
+              "limit": 2500,
+              "pass": true
+            },
+            {
+              "name": "blockingMs",
+              "value": 0,
+              "limit": 500,
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "spec": {
+            "name": "live-announcement",
+            "kind": "change",
+            "width": 540,
+            "height": 800,
+            "latency": 35,
+            "kbps": 6000,
+            "cpu": 2,
+            "extra": 0,
+            "dataDelay": 0,
+            "samples": 1
+          },
+          "browser": "141.0.7390.37",
+          "metrics": {
+            "homeMs": {
+              "count": 1,
+              "p50": 144.70000000298023,
+              "p90": 144.70000000298023,
+              "max": 144.70000000298023
+            },
+            "homeBytes": {
+              "count": 1,
+              "p50": 9460,
+              "p90": 9460,
+              "max": 9460
+            },
+            "planMs": {
+              "count": 1,
+              "p50": 53.69999999925494,
+              "p90": 53.69999999925494,
+              "max": 53.69999999925494
+            },
+            "planBytes": {
+              "count": 1,
+              "p50": 1744,
+              "p90": 1744,
+              "max": 1744
+            },
+            "blockingMs": {
+              "count": 1,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "dispatchMs": {
+              "count": 1,
+              "p50": 81.19999999925494,
+              "p90": 81.19999999925494,
+              "max": 81.19999999925494
+            },
+            "dispatchBytes": {
+              "count": 1,
+              "p50": 2517,
+              "p90": 2517,
+              "max": 2517
+            },
+            "propagationMs": {
+              "count": 1,
+              "p50": 355.20829200000026,
+              "p90": 355.20829200000026,
+              "max": 355.20829200000026
+            }
+          },
+          "checks": [
+            {
+              "name": "homeMs",
+              "value": 144.70000000298023,
+              "limit": 5000,
+              "pass": true
+            },
+            {
+              "name": "homeBytes",
+              "value": 9460,
+              "limit": 120000,
+              "pass": true
+            },
+            {
+              "name": "planMs",
+              "value": 53.69999999925494,
+              "limit": 2500,
+              "pass": true
+            },
+            {
+              "name": "blockingMs",
+              "value": 0,
+              "limit": 500,
+              "pass": true
+            },
+            {
+              "name": "dispatchMs",
+              "value": 81.19999999925494,
+              "limit": 2500,
+              "pass": true
+            },
+            {
+              "name": "propagationMs",
+              "value": 355.20829200000026,
+              "limit": 7000,
+              "pass": true
+            }
+          ],
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "evidence": [
+    {
+      "manifest": {
+        "schema": 1,
+        "mode": "full",
+        "entry": "chunks/dashboard-b7fdda01.js",
+        "features": {
+          "plan": "chunks/dashboard-b7fdda01.js",
+          "dispatch": "chunks/dashboard-b7fdda01.js"
+        },
+        "assets": {
+          "chunks/dashboard-b7fdda01.js": {
+            "size": 23189,
+            "gzip": 7373,
+            "brotli": 6196,
+            "sha": "c632218b2a29da15e5a32414a3ef1df5fee33d1e19d865e24bc84e89106707a0",
+            "imports": [],
+            "dynamic": [],
+            "modules": [
+              "schedule/itinerary.js",
+              "schedule/program.js",
+              "site/dashboard.js",
+              "site/dispatch.js",
+              "site/dom.js",
+              "site/export.js",
+              "site/planner.js",
+              "site/state.js"
+            ]
+          },
+          "festival.css": {
+            "size": 1628,
+            "gzip": 763,
+            "brotli": 638,
+            "sha": "35c2874decd2df7672bc3f062e787ca92bb925a048d0098c81b474dd81b2da55",
+            "imports": [],
+            "dynamic": [],
+            "modules": []
+          }
+        },
+        "id": "951acca5cb405f3e180b8066b5209bef6bdf4562c21f8ec55f3eec460e72a142"
+      },
+      "samples": [
+        {
+          "build": "951acca5cb405f3e180b8066b5209bef6bdf4562c21f8ec55f3eec460e72a142",
+          "mode": "full",
+          "browser": "141.0.7390.37",
+          "name": "show-only",
+          "number": 1,
+          "observed": {
+            "browse": {
+              "total": 34,
+              "subset": [
+                "curator",
+                "patterns",
+                "closing"
+              ],
+              "second": 5
+            }
+          },
+          "guestFacts": {
+            "descriptions": [
+              {
+                "name": "home",
+                "begin": 0,
+                "end": 330.80000000074506,
+                "elapsed": 330.80000000074506
+              }
+            ],
+            "resources": [
+              {
+                "name": "festival.css",
+                "start": 87.80000000074506,
+                "transfer": 938,
+                "encoded": 638,
+                "dec": 1628,
+                "stage": "home"
+              },
+              {
+                "name": "chunks/dashboard-b7fdda01.js",
+                "start": 87.90000000223517,
+                "transfer": 6496,
+                "encoded": 6196,
+                "dec": 23189,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 210.5,
+                "transfer": 5833,
+                "encoded": 5533,
+                "dec": 5533,
+                "stage": "home"
+              },
+              {
+                "name": "favicon.ico",
+                "start": 234,
+                "transfer": 300,
+                "encoded": 0,
+                "dec": 0,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 571.8000000007451,
+                "transfer": 1231,
+                "encoded": 931,
+                "dec": 931,
+                "stage": "idle"
+              }
+            ],
+            "navigation": 1227,
+            "blocking": 0,
+            "marks": [
+              {
+                "name": "program-ready",
+                "time": 330.80000000074506
+              }
+            ],
+            "longWork": []
+          },
+          "deskFacts": null,
+          "propagationMs": null,
+          "live": {
+            "connections": 1,
+            "snapshots": 0,
+            "replayed": 0,
+            "changes": 0
+          },
+          "requests": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 927
+            },
+            {
+              "path": "/festival.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 638
+            },
+            {
+              "path": "/chunks/dashboard-b7fdda01.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 6196
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 5533
+            },
+            {
+              "path": "/favicon.ico",
+              "method": "GET",
+              "status": 204,
+              "bytes": 0
+            },
+            {
+              "path": "/api/live",
+              "method": "GET",
+              "status": null,
+              "bytes": null
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 931
+            }
+          ]
+        },
+        {
+          "build": "951acca5cb405f3e180b8066b5209bef6bdf4562c21f8ec55f3eec460e72a142",
+          "mode": "full",
+          "browser": "141.0.7390.37",
+          "name": "personal-plan",
+          "number": 1,
+          "observed": {
+            "browse": {
+              "total": 10,
+              "subset": [
+                "curator",
+                "patterns",
+                "closing"
+              ],
+              "second": 5
+            },
+            "plan": [
+              "opening",
+              "curator"
+            ]
+          },
+          "guestFacts": {
+            "descriptions": [
+              {
+                "name": "home",
+                "begin": 0,
+                "end": 66.80000000074506,
+                "elapsed": 66.80000000074506
+              },
+              {
+                "name": "plan",
+                "begin": 376.5999999977648,
+                "end": 377.19999999925494,
+                "elapsed": 0.6000000014901161
+              }
+            ],
+            "resources": [
+              {
+                "name": "festival.css",
+                "start": 19.699999999254942,
+                "transfer": 938,
+                "encoded": 638,
+                "dec": 1628,
+                "stage": "home"
+              },
+              {
+                "name": "chunks/dashboard-b7fdda01.js",
+                "start": 19.699999999254942,
+                "transfer": 6496,
+                "encoded": 6196,
+                "dec": 23189,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 45.399999998509884,
+                "transfer": 2035,
+                "encoded": 1735,
+                "dec": 1735,
+                "stage": "home"
+              },
+              {
+                "name": "favicon.ico",
+                "start": 54.30000000074506,
+                "transfer": 300,
+                "encoded": 0,
+                "dec": 0,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 204.80000000074506,
+                "transfer": 1231,
+                "encoded": 931,
+                "dec": 931,
+                "stage": "idle"
+              }
+            ],
+            "navigation": 1227,
+            "blocking": 0,
+            "marks": [
+              {
+                "name": "program-ready",
+                "time": 66.80000000074506
+              },
+              {
+                "name": "plan-begin",
+                "time": 376.5999999977648
+              },
+              {
+                "name": "plan-ready",
+                "time": 377.19999999925494
+              }
+            ],
+            "longWork": []
+          },
+          "deskFacts": null,
+          "propagationMs": null,
+          "live": {
+            "connections": 1,
+            "snapshots": 0,
+            "replayed": 0,
+            "changes": 0
+          },
+          "requests": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 927
+            },
+            {
+              "path": "/festival.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 638
+            },
+            {
+              "path": "/chunks/dashboard-b7fdda01.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 6196
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1735
+            },
+            {
+              "path": "/favicon.ico",
+              "method": "GET",
+              "status": 204,
+              "bytes": 0
+            },
+            {
+              "path": "/api/live",
+              "method": "GET",
+              "status": null,
+              "bytes": null
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 931
+            }
+          ]
+        },
+        {
+          "build": "951acca5cb405f3e180b8066b5209bef6bdf4562c21f8ec55f3eec460e72a142",
+          "mode": "full",
+          "browser": "141.0.7390.37",
+          "name": "live-announcement",
+          "number": 1,
+          "observed": {
+            "browse": {
+              "total": 10,
+              "subset": [
+                "curator",
+                "patterns",
+                "closing"
+              ],
+              "second": 5
+            },
+            "plan": [
+              "opening",
+              "curator"
+            ],
+            "updated": {
+              "version": "2",
+              "issue": "travel",
+              "session": "09:15–09:42 · 交流展厅"
+            }
+          },
+          "guestFacts": {
+            "descriptions": [
+              {
+                "name": "home",
+                "begin": 0,
+                "end": 137.19999999925494,
+                "elapsed": 137.19999999925494
+              },
+              {
+                "name": "plan",
+                "begin": 490.30000000074506,
+                "end": 491,
+                "elapsed": 0.6999999992549419
+              }
+            ],
+            "resources": [
+              {
+                "name": "festival.css",
+                "start": 40.5,
+                "transfer": 938,
+                "encoded": 638,
+                "dec": 1628,
+                "stage": "home"
+              },
+              {
+                "name": "chunks/dashboard-b7fdda01.js",
+                "start": 40.600000001490116,
+                "transfer": 6496,
+                "encoded": 6196,
+                "dec": 23189,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 94.19999999925494,
+                "transfer": 2035,
+                "encoded": 1735,
+                "dec": 1735,
+                "stage": "home"
+              },
+              {
+                "name": "favicon.ico",
+                "start": 108.69999999925494,
+                "transfer": 300,
+                "encoded": 0,
+                "dec": 0,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 306.5,
+                "transfer": 1231,
+                "encoded": 931,
+                "dec": 931,
+                "stage": "idle"
+              }
+            ],
+            "navigation": 1227,
+            "blocking": 0,
+            "marks": [
+              {
+                "name": "program-ready",
+                "time": 137.19999999925494
+              },
+              {
+                "name": "plan-begin",
+                "time": 490.30000000074506
+              },
+              {
+                "name": "plan-ready",
+                "time": 491
+              }
+            ],
+            "longWork": []
+          },
+          "deskFacts": {
+            "descriptions": [
+              {
+                "name": "home",
+                "begin": 0,
+                "end": 137.39999999850988,
+                "elapsed": 137.39999999850988
+              },
+              {
+                "name": "dispatch",
+                "begin": 225.69999999925494,
+                "end": 268,
+                "elapsed": 42.30000000074506
+              }
+            ],
+            "resources": [
+              {
+                "name": "festival.css",
+                "start": 42.099999997764826,
+                "transfer": 938,
+                "encoded": 638,
+                "dec": 1628,
+                "stage": "home"
+              },
+              {
+                "name": "chunks/dashboard-b7fdda01.js",
+                "start": 42.30000000074506,
+                "transfer": 6496,
+                "encoded": 6196,
+                "dec": 23189,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 94.39999999850988,
+                "transfer": 2035,
+                "encoded": 1735,
+                "dec": 1735,
+                "stage": "home"
+              },
+              {
+                "name": "favicon.ico",
+                "start": 108.5,
+                "transfer": 300,
+                "encoded": 0,
+                "dec": 0,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 226.19999999925494,
+                "transfer": 1231,
+                "encoded": 931,
+                "dec": 931,
+                "stage": "dispatch"
+              },
+              {
+                "name": "api/change",
+                "start": 343.5,
+                "transfer": 685,
+                "encoded": 385,
+                "dec": 385,
+                "stage": "idle"
+              }
+            ],
+            "navigation": 1226,
+            "blocking": 0,
+            "marks": [
+              {
+                "name": "program-ready",
+                "time": 137.39999999850988
+              },
+              {
+                "name": "dispatch-begin",
+                "time": 225.69999999925494
+              },
+              {
+                "name": "dispatch-ready",
+                "time": 268
+              }
+            ],
+            "longWork": []
+          },
+          "propagationMs": 236.98220899999978,
+          "live": {
+            "connections": 2,
+            "snapshots": 0,
+            "replayed": 0,
+            "changes": 2
+          },
+          "requests": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 927
+            },
+            {
+              "path": "/festival.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 638
+            },
+            {
+              "path": "/chunks/dashboard-b7fdda01.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 6196
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1735
+            },
+            {
+              "path": "/favicon.ico",
+              "method": "GET",
+              "status": 204,
+              "bytes": 0
+            },
+            {
+              "path": "/api/live",
+              "method": "GET",
+              "status": null,
+              "bytes": null
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 931
+            },
+            {
+              "path": "/desk",
+              "method": "GET",
+              "status": 200,
+              "bytes": 926
+            },
+            {
+              "path": "/festival.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 638
+            },
+            {
+              "path": "/chunks/dashboard-b7fdda01.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 6196
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1735
+            },
+            {
+              "path": "/favicon.ico",
+              "method": "GET",
+              "status": 204,
+              "bytes": 0
+            },
+            {
+              "path": "/api/live",
+              "method": "GET",
+              "status": null,
+              "bytes": null
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 931
+            },
+            {
+              "path": "/api/change",
+              "method": "POST",
+              "status": 200,
+              "bytes": 385
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "schema": 1,
+        "mode": "split",
+        "entry": "chunks/dashboard-c0a4c9e9.js",
+        "features": {
+          "dispatch": "chunks/dispatch-59f629e8.js",
+          "plan": "chunks/planner-57e5fa6b.js"
+        },
+        "assets": {
+          "chunks/dashboard-c0a4c9e9.js": {
+            "size": 16511,
+            "gzip": 5530,
+            "brotli": 4660,
+            "sha": "a7c4344164ef39eb84a9aaa67f9d910bd6ab16e306a3ffd8d23ce1ab6e684018",
+            "imports": [],
+            "dynamic": [
+              "chunks/planner-57e5fa6b.js",
+              "chunks/dispatch-59f629e8.js"
+            ],
+            "modules": [
+              "schedule/itinerary.js",
+              "schedule/program.js",
+              "site/dashboard.js",
+              "site/dom.js",
+              "site/state.js"
+            ]
+          },
+          "chunks/dispatch-59f629e8.js": {
+            "size": 2929,
+            "gzip": 1237,
+            "brotli": 986,
+            "sha": "3bd57d8b684f1c58f41395781159aaaed108faf6d6c6fb8301aeb840ea808ce8",
+            "imports": [
+              "chunks/dashboard-c0a4c9e9.js"
+            ],
+            "dynamic": [],
+            "modules": [
+              "site/dispatch.js"
+            ]
+          },
+          "chunks/planner-57e5fa6b.js": {
+            "size": 4076,
+            "gzip": 1821,
+            "brotli": 1444,
+            "sha": "d4cade4d3660901c2d0e960ef18f1d5a4d6584dd59bb08ac143831b46da5fddb",
+            "imports": [
+              "chunks/dashboard-c0a4c9e9.js"
+            ],
+            "dynamic": [],
+            "modules": [
+              "site/export.js",
+              "site/planner.js"
+            ]
+          },
+          "festival.css": {
+            "size": 1628,
+            "gzip": 763,
+            "brotli": 638,
+            "sha": "35c2874decd2df7672bc3f062e787ca92bb925a048d0098c81b474dd81b2da55",
+            "imports": [],
+            "dynamic": [],
+            "modules": []
+          }
+        },
+        "id": "dafe9c7eb91986677b8ef9814ed425b6c311d1bd6cc4b978c7f565e8bfb60580"
+      },
+      "samples": [
+        {
+          "build": "dafe9c7eb91986677b8ef9814ed425b6c311d1bd6cc4b978c7f565e8bfb60580",
+          "mode": "split",
+          "browser": "141.0.7390.37",
+          "name": "show-only",
+          "number": 1,
+          "observed": {
+            "browse": {
+              "total": 34,
+              "subset": [
+                "curator",
+                "patterns",
+                "closing"
+              ],
+              "second": 5
+            }
+          },
+          "guestFacts": {
+            "descriptions": [
+              {
+                "name": "home",
+                "begin": 0,
+                "end": 327.5,
+                "elapsed": 327.5
+              }
+            ],
+            "resources": [
+              {
+                "name": "festival.css",
+                "start": 87.60000000149012,
+                "transfer": 938,
+                "encoded": 638,
+                "dec": 1628,
+                "stage": "home"
+              },
+              {
+                "name": "chunks/dashboard-c0a4c9e9.js",
+                "start": 88.30000000074506,
+                "transfer": 4960,
+                "encoded": 4660,
+                "dec": 16511,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 201.90000000223517,
+                "transfer": 5833,
+                "encoded": 5533,
+                "dec": 5533,
+                "stage": "home"
+              },
+              {
+                "name": "favicon.ico",
+                "start": 225,
+                "transfer": 300,
+                "encoded": 0,
+                "dec": 0,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 578.7000000029802,
+                "transfer": 1231,
+                "encoded": 931,
+                "dec": 931,
+                "stage": "idle"
+              }
+            ],
+            "navigation": 1227,
+            "blocking": 0,
+            "marks": [
+              {
+                "name": "program-ready",
+                "time": 327.5
+              }
+            ],
+            "longWork": []
+          },
+          "deskFacts": null,
+          "propagationMs": null,
+          "live": {
+            "connections": 1,
+            "snapshots": 0,
+            "replayed": 0,
+            "changes": 0
+          },
+          "requests": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 927
+            },
+            {
+              "path": "/festival.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 638
+            },
+            {
+              "path": "/chunks/dashboard-c0a4c9e9.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4660
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 5533
+            },
+            {
+              "path": "/favicon.ico",
+              "method": "GET",
+              "status": 204,
+              "bytes": 0
+            },
+            {
+              "path": "/api/live",
+              "method": "GET",
+              "status": null,
+              "bytes": null
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 931
+            }
+          ]
+        },
+        {
+          "build": "dafe9c7eb91986677b8ef9814ed425b6c311d1bd6cc4b978c7f565e8bfb60580",
+          "mode": "split",
+          "browser": "141.0.7390.37",
+          "name": "personal-plan",
+          "number": 1,
+          "observed": {
+            "browse": {
+              "total": 10,
+              "subset": [
+                "curator",
+                "patterns",
+                "closing"
+              ],
+              "second": 5
+            },
+            "plan": [
+              "opening",
+              "curator"
+            ]
+          },
+          "guestFacts": {
+            "descriptions": [
+              {
+                "name": "home",
+                "begin": 0,
+                "end": 64.69999999925494,
+                "elapsed": 64.69999999925494
+              },
+              {
+                "name": "plan",
+                "begin": 383.79999999701977,
+                "end": 408.69999999925494,
+                "elapsed": 24.900000002235174
+              }
+            ],
+            "resources": [
+              {
+                "name": "festival.css",
+                "start": 19.299999997019768,
+                "transfer": 938,
+                "encoded": 638,
+                "dec": 1628,
+                "stage": "home"
+              },
+              {
+                "name": "chunks/dashboard-c0a4c9e9.js",
+                "start": 19.5,
+                "transfer": 4960,
+                "encoded": 4660,
+                "dec": 16511,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 44.5,
+                "transfer": 2035,
+                "encoded": 1735,
+                "dec": 1735,
+                "stage": "home"
+              },
+              {
+                "name": "favicon.ico",
+                "start": 53.29999999701977,
+                "transfer": 300,
+                "encoded": 0,
+                "dec": 0,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 221.79999999701977,
+                "transfer": 1231,
+                "encoded": 931,
+                "dec": 931,
+                "stage": "idle"
+              },
+              {
+                "name": "chunks/planner-57e5fa6b.js",
+                "start": 384.0999999977648,
+                "transfer": 1744,
+                "encoded": 1444,
+                "dec": 4076,
+                "stage": "plan"
+              }
+            ],
+            "navigation": 1227,
+            "blocking": 0,
+            "marks": [
+              {
+                "name": "program-ready",
+                "time": 64.69999999925494
+              },
+              {
+                "name": "plan-begin",
+                "time": 383.79999999701977
+              },
+              {
+                "name": "plan-ready",
+                "time": 408.69999999925494
+              }
+            ],
+            "longWork": []
+          },
+          "deskFacts": null,
+          "propagationMs": null,
+          "live": {
+            "connections": 1,
+            "snapshots": 0,
+            "replayed": 0,
+            "changes": 0
+          },
+          "requests": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 927
+            },
+            {
+              "path": "/festival.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 638
+            },
+            {
+              "path": "/chunks/dashboard-c0a4c9e9.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4660
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1735
+            },
+            {
+              "path": "/favicon.ico",
+              "method": "GET",
+              "status": 204,
+              "bytes": 0
+            },
+            {
+              "path": "/api/live",
+              "method": "GET",
+              "status": null,
+              "bytes": null
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 931
+            },
+            {
+              "path": "/chunks/planner-57e5fa6b.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1444
+            }
+          ]
+        },
+        {
+          "build": "dafe9c7eb91986677b8ef9814ed425b6c311d1bd6cc4b978c7f565e8bfb60580",
+          "mode": "split",
+          "browser": "141.0.7390.37",
+          "name": "live-announcement",
+          "number": 1,
+          "observed": {
+            "browse": {
+              "total": 10,
+              "subset": [
+                "curator",
+                "patterns",
+                "closing"
+              ],
+              "second": 5
+            },
+            "plan": [
+              "opening",
+              "curator"
+            ],
+            "updated": {
+              "version": "2",
+              "issue": "travel",
+              "session": "09:15–09:42 · 交流展厅"
+            }
+          },
+          "guestFacts": {
+            "descriptions": [
+              {
+                "name": "home",
+                "begin": 0,
+                "end": 144.70000000298023,
+                "elapsed": 144.70000000298023
+              },
+              {
+                "name": "plan",
+                "begin": 498.70000000298023,
+                "end": 552.4000000022352,
+                "elapsed": 53.69999999925494
+              }
+            ],
+            "resources": [
+              {
+                "name": "festival.css",
+                "start": 46.30000000074506,
+                "transfer": 938,
+                "encoded": 638,
+                "dec": 1628,
+                "stage": "home"
+              },
+              {
+                "name": "chunks/dashboard-c0a4c9e9.js",
+                "start": 46.400000002235174,
+                "transfer": 4960,
+                "encoded": 4660,
+                "dec": 16511,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 98.5,
+                "transfer": 2035,
+                "encoded": 1735,
+                "dec": 1735,
+                "stage": "home"
+              },
+              {
+                "name": "favicon.ico",
+                "start": 115.70000000298023,
+                "transfer": 300,
+                "encoded": 0,
+                "dec": 0,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 316,
+                "transfer": 1231,
+                "encoded": 931,
+                "dec": 931,
+                "stage": "idle"
+              },
+              {
+                "name": "chunks/planner-57e5fa6b.js",
+                "start": 499.1000000014901,
+                "transfer": 1744,
+                "encoded": 1444,
+                "dec": 4076,
+                "stage": "plan"
+              }
+            ],
+            "navigation": 1227,
+            "blocking": 0,
+            "marks": [
+              {
+                "name": "program-ready",
+                "time": 144.70000000298023
+              },
+              {
+                "name": "plan-begin",
+                "time": 498.70000000298023
+              },
+              {
+                "name": "plan-ready",
+                "time": 552.4000000022352
+              }
+            ],
+            "longWork": []
+          },
+          "deskFacts": {
+            "descriptions": [
+              {
+                "name": "home",
+                "begin": 0,
+                "end": 134,
+                "elapsed": 134
+              },
+              {
+                "name": "dispatch",
+                "begin": 210.39999999850988,
+                "end": 291.5999999977648,
+                "elapsed": 81.19999999925494
+              }
+            ],
+            "resources": [
+              {
+                "name": "festival.css",
+                "start": 40.69999999925494,
+                "transfer": 938,
+                "encoded": 638,
+                "dec": 1628,
+                "stage": "home"
+              },
+              {
+                "name": "chunks/dashboard-c0a4c9e9.js",
+                "start": 40.899999998509884,
+                "transfer": 4960,
+                "encoded": 4660,
+                "dec": 16511,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 91.5,
+                "transfer": 2035,
+                "encoded": 1735,
+                "dec": 1735,
+                "stage": "home"
+              },
+              {
+                "name": "favicon.ico",
+                "start": 106.09999999776483,
+                "transfer": 300,
+                "encoded": 0,
+                "dec": 0,
+                "stage": "home"
+              },
+              {
+                "name": "api/program",
+                "start": 210.59999999776483,
+                "transfer": 1231,
+                "encoded": 931,
+                "dec": 931,
+                "stage": "dispatch"
+              },
+              {
+                "name": "chunks/dispatch-59f629e8.js",
+                "start": 250.30000000074506,
+                "transfer": 1286,
+                "encoded": 986,
+                "dec": 2929,
+                "stage": "dispatch"
+              },
+              {
+                "name": "api/change",
+                "start": 444.0999999977648,
+                "transfer": 685,
+                "encoded": 385,
+                "dec": 385,
+                "stage": "idle"
+              }
+            ],
+            "navigation": 1226,
+            "blocking": 0,
+            "marks": [
+              {
+                "name": "program-ready",
+                "time": 134
+              },
+              {
+                "name": "dispatch-begin",
+                "time": 210.39999999850988
+              },
+              {
+                "name": "dispatch-ready",
+                "time": 291.5999999977648
+              }
+            ],
+            "longWork": []
+          },
+          "propagationMs": 355.20829200000026,
+          "live": {
+            "connections": 2,
+            "snapshots": 0,
+            "replayed": 0,
+            "changes": 2
+          },
+          "requests": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 927
+            },
+            {
+              "path": "/festival.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 638
+            },
+            {
+              "path": "/chunks/dashboard-c0a4c9e9.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4660
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1735
+            },
+            {
+              "path": "/favicon.ico",
+              "method": "GET",
+              "status": 204,
+              "bytes": 0
+            },
+            {
+              "path": "/api/live",
+              "method": "GET",
+              "status": null,
+              "bytes": null
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 931
+            },
+            {
+              "path": "/chunks/planner-57e5fa6b.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1444
+            },
+            {
+              "path": "/desk",
+              "method": "GET",
+              "status": 200,
+              "bytes": 926
+            },
+            {
+              "path": "/festival.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 638
+            },
+            {
+              "path": "/chunks/dashboard-c0a4c9e9.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4660
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1735
+            },
+            {
+              "path": "/favicon.ico",
+              "method": "GET",
+              "status": 204,
+              "bytes": 0
+            },
+            {
+              "path": "/api/live",
+              "method": "GET",
+              "status": null,
+              "bytes": null
+            },
+            {
+              "path": "/api/program",
+              "method": "GET",
+              "status": 200,
+              "bytes": 931
+            },
+            {
+              "path": "/chunks/dispatch-59f629e8.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 986
+            },
+            {
+              "path": "/api/change",
+              "method": "POST",
+              "status": 200,
+              "bytes": 385
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "cases": [
+      {
+        "name": "show-only",
+        "diff": {
+          "homeMs": -3.300000000745058,
+          "homeBytes": -1536,
+          "blockingMs": 0
+        }
+      },
+      {
+        "name": "personal-plan",
+        "diff": {
+          "homeMs": -2.100000001490116,
+          "homeBytes": -1536,
+          "planMs": 24.300000000745058,
+          "planBytes": 1744,
+          "blockingMs": 0
+        }
+      },
+      {
+        "name": "live-announcement",
+        "diff": {
+          "homeMs": 7.50000000372529,
+          "homeBytes": -1536,
+          "planMs": 53,
+          "planBytes": 1744,
+          "blockingMs": 0,
+          "dispatchMs": 38.899999998509884,
+          "dispatchBytes": 1286,
+          "propagationMs": 118.22608300000047
+        }
+      }
+    ],
+    "homeGzipDelta": -1843,
+    "totalGzipDelta": 1215
+  },
+  "pass": true
+}

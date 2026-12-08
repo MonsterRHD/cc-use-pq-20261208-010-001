@@ -34,7 +34,7 @@ export function attachExport(parent,state) {
       if (latest.version !== selection.version || latest.stepFree !== selection.stepFree ||
           latest.ids.join(',') !== selection.ids.join(',')) throw new Error('计划已变化，请重新导出。');
       if (disposed) return;
-      downloadFile(evidence,'festival-' + selection.day + '.ics');
+      downloadFile(evidence,'festival-' + selection.days[0] + '.ics');
       status.textContent = '已导出当前赛程计划。';
     } catch (error) {
       if (!disposed) status.textContent = error.message;

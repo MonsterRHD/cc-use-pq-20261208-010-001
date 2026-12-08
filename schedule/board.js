@@ -1,4 +1,4 @@
-import {day,verifyProgram} from './program.js';
+import {days,verifyProgram} from './program.js';
 
 export class ScheduleError extends Error {
   constructor(status,message) {
@@ -12,7 +12,7 @@ export function createBoard(initial,historySize=24) {
   let version = 1;
   const history = [];
   const listeners = new Set();
-  const snapshot = () => ({day,version,rows:structuredClone(rows)});
+  const snapshot = () => ({days:[...days],version,rows:structuredClone(rows)});
   function apply(input) {
     if (!input || typeof input !== 'object' || !Number.isInteger(input.version)) {
       throw new ScheduleError(400,'需要当前赛程版本');
@@ -20,12 +20,12 @@ export function createBoard(initial,historySize=24) {
     if (input.version !== version) throw new ScheduleError(409,'赛程已更新，请加载新版本');
     const original = rows.find(row => row.id === input.id);
     if (!original) throw new ScheduleError(404,'场次不存在');
-    const keys = new Set(['version','id','stage','start','end','state','reason']);
+    const keys = new Set(['version','id','date','stage','start','end','state','reason']);
     if (Object.keys(input).some(key => !keys.has(key))) throw new ScheduleError(400,'修改字段不受支持');
     const reason = typeof input.reason === 'string' ? input.reason.trim() : '';
     if (!reason || reason.length > 140) throw new ScheduleError(400,'请填写变更缘由');
-    const change = {stage:input.stage ?? original.stage,start:input.start ?? original.start,
-      end:input.end ?? original.end,state:input.state ?? original.state};
+    const change = {date:input.date ?? original.date,stage:input.stage ?? original.stage,
+      start:input.start ?? original.start,end:input.end ?? original.end,state:input.state ?? original.state};
     if (Object.entries(change).every(([key,value]) => value === original[key])) {
       throw new ScheduleError(400,'没有时段或状态变化');
     }
